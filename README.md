@@ -83,7 +83,14 @@ The What-If result is calculated by appending the entered skill to the selected 
 - `GET /api/skills` — editable skill vocabulary
 - `GET /api/samples` — fictional sample job description and resumes
 - `POST /api/analyze` — recruiter mode (`job_description`, repeated `files`, optional `k`)
+- `POST /api/advanced-math` — advanced linear algebra results (`job_description`, repeated `files`, optional `k`)
 - `POST /api/student` — student mode (`job_description`, `file`, optional `k`)
 - `POST /api/what-if` — updated similarity (`job_description`, repeated `files`, `candidate_index`, `skill`, `k`)
 
 Supported resume formats are PDF and UTF-8 TXT. Files and extracted text are held only while each request is processed. Candidates are returned as Candidate A, Candidate B, and so on; original filenames and resume text are not returned.
+
+## Deploying with Render and Vercel
+
+Deploy the backend as a Render Web Service with root directory `backend`, build command `pip install -r requirements.txt`, and start command `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Set its health check path to `/api/health`.
+
+Deploy the frontend as a Vercel project with root directory `frontend`, build command `npm ci && npm run build`, and output directory `dist`. Set `VITE_API_URL` to the backend's public URL without a trailing slash (for example, `https://skillmatch-svd-1.onrender.com`). Set the Render backend variable `FRONTEND_ORIGINS` to the Vercel site origin; comma-separate additional allowed origins if needed. Leave `VITE_API_URL` unset for local development, where Vite's `/api` proxy is used.

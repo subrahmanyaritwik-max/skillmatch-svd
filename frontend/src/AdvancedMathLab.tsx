@@ -8,6 +8,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { apiUrl } from "./api";
 
 type AnalysisStatus = { matrix_rank: number } | null;
 type AdvancedMathData = {
@@ -84,7 +85,7 @@ function AdvancedMathLab({
     setLoading(true);
     setError("");
 
-    fetch("/api/advanced-math", { method: "POST", body, signal: controller.signal })
+    fetch(apiUrl("/api/advanced-math"), { method: "POST", body, signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) throw new Error(await responseError(response));
         return (await response.json()) as AdvancedMathData;

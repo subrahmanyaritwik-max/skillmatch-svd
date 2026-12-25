@@ -33,6 +33,7 @@ import {
   YAxis,
 } from "recharts";
 import AdvancedMathLab from "./AdvancedMathLab";
+import { apiUrl } from "./api";
 
 type Candidate = {
   candidate: string;
@@ -135,7 +136,7 @@ function App() {
       const body = new FormData();
       body.append("job_description", jobDescription);
       files.forEach((file) => body.append(mode === "student" ? "file" : "files", file));
-      const response = await fetch(mode === "student" ? "/api/student" : "/api/analyze", {
+      const response = await fetch(mode === "student" ? apiUrl("/api/student") : apiUrl("/api/analyze"), {
         method: "POST",
         body,
       });
@@ -161,7 +162,7 @@ function App() {
     setError("");
     setLoading(true);
     try {
-      const response = await fetch("/api/samples");
+      const response = await fetch(apiUrl("/api/samples"));
       if (version !== requestVersion.current) return;
       if (!response.ok) throw new Error(await responseError(response));
       const samples = (await response.json()) as { job_description: string; resumes: string[] };
@@ -176,7 +177,7 @@ function App() {
       const body = new FormData();
       body.append("job_description", samples.job_description);
       sampleFiles.forEach((file) => body.append("files", file));
-      const result = await fetch("/api/analyze", { method: "POST", body });
+      const result = await fetch(apiUrl("/api/analyze"), { method: "POST", body });
       if (version !== requestVersion.current) return;
       if (!result.ok) throw new Error(await responseError(result));
       const data = (await result.json()) as Analysis;
@@ -223,7 +224,7 @@ function App() {
       body.append("candidate_index", String(Math.max(0, analysis.documents.indexOf(activeCandidate) - 1)));
       body.append("skill", simSkill);
       body.append("k", String(selectedK));
-      const response = await fetch("/api/what-if", { method: "POST", body });
+      const response = await fetch(apiUrl("/api/what-if"), { method: "POST", body });
       if (version !== requestVersion.current) return;
       if (!response.ok) throw new Error(await responseError(response));
       const result = (await response.json()) as { before: number; after: number; change: number };
@@ -248,7 +249,7 @@ function App() {
       body.append("job_description", jobDescription);
       files.forEach((file) => body.append(mode === "student" ? "file" : "files", file));
       body.append("k", String(selectedK));
-      const response = await fetch(mode === "student" ? "/api/student" : "/api/analyze", {
+      const response = await fetch(mode === "student" ? apiUrl("/api/student") : apiUrl("/api/analyze"), {
         method: "POST",
         body,
       });
