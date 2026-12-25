@@ -1,0 +1,8 @@
+SUMMARY
+Software developer with a background in web applications.
+
+SKILLS
+JavaScript, TypeScript, React, CSS, accessibility, testing, Git, UI design.
+
+EXPERIENCE
+Created responsive interfaces and reusable components. Worked with designers to improve usability and wrote browser tests for core interactions. Interested in learning more about analytics.

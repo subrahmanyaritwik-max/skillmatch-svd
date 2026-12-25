@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(229, 117, 93, 0.62);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-ink/10 bg-white shadow-[0_12px_42px_rgba(23,37,59,0.045)] dark:border-white/10 dark:bg-[#17253b];
+  }
+
+  .mode-toggle {
+    @apply flex rounded-xl bg-ink/5 p-1 dark:bg-white/10;
+  }
+
+  .mode-active {
+    @apply rounded-lg bg-white px-3 py-2 text-xs font-semibold text-ink shadow-sm dark:bg-[#30415a] dark:text-white;
+  }
+
+  .mode-inactive {
+    @apply rounded-lg px-3 py-2 text-xs font-medium text-muted transition hover:text-ink dark:text-slate-300 dark:hover:text-white;
+  }
+
+  .icon-button {
+    @apply grid h-10 w-10 place-items-center rounded-xl border border-ink/10 text-ink transition hover:bg-ink/5 dark:border-white/10 dark:text-white dark:hover:bg-white/10;
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-muted;
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center gap-2 rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm font-semibold text-ink transition hover:border-coral/50 hover:bg-coral/5 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/15 dark:bg-[#17253b] dark:text-white dark:hover:bg-white/5;
+  }
+
+  .step-pill {
+    @apply inline-flex rounded-full bg-ink/5 px-2.5 py-1 text-[9px] font-bold tracking-[0.13em] text-muted dark:bg-white/10 dark:text-slate-300;
+  }
+
+  .result-tab {
+    @apply inline-flex shrink-0 items-center gap-2 rounded-t-lg border-b-2 border-transparent px-3 py-3 text-xs font-semibold text-muted transition hover:text-ink dark:hover:text-white sm:px-4;
+  }
+
+  .result-tab-active {
+    @apply border-coral text-ink dark:text-white;
+  }
+
+  .math-callout {
+    @apply rounded-xl border border-ink/10 bg-paper/80 p-4 dark:border-white/10 dark:bg-[#101b2c]/70;
+  }
+
+  .matrix-wrap {
+    @apply max-h-80 overflow-auto rounded-xl border border-ink/10 dark:border-white/10;
+  }
+
+  .matrix-table {
+    @apply w-full border-collapse text-left text-xs;
+  }
+
+  .matrix-table th,
+  .matrix-table td {
+    @apply whitespace-nowrap border-b border-ink/5 px-3 py-2 dark:border-white/5;
+  }
+
+  .matrix-table thead th {
+    @apply sticky top-0 z-10 bg-paper text-[10px] font-semibold uppercase tracking-wide text-muted dark:bg-[#26364d];
+  }
+
+  .matrix-table tbody th {
+    @apply sticky left-0 bg-white font-medium dark:bg-[#17253b];
+  }
+
+  .matrix-table td {
+    @apply text-right font-mono tabular-nums text-muted;
+  }
+
+  .matrix-table .matrix-nonzero {
+    @apply bg-coral/5 font-semibold text-ink dark:text-slate-100;
+  }
+
+  .page-button {
+    @apply rounded-md border border-ink/10 px-2.5 py-1.5 font-medium text-ink transition hover:bg-ink/5 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:text-white dark:hover:bg-white/5;
+  }
+
+  .legend-dot {
+    @apply h-2.5 w-2.5 rounded-full;
+  }
+
+  .field-label {
+    @apply block text-sm font-semibold;
+  }
+
+  .text-area {
+    @apply w-full resize-y rounded-xl border border-ink/15 bg-paper/70 px-4 py-3 text-sm leading-6 text-ink placeholder:text-muted/70 focus:border-coral focus:outline-none dark:border-white/15 dark:bg-[#101b2c] dark:text-white dark:placeholder:text-slate-500;
+  }
+
+  .text-input {
+    @apply min-w-0 flex-1 rounded-lg border border-ink/15 bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-coral focus:outline-none dark:border-white/15 dark:bg-[#101b2c] dark:text-white;
+  }
+
+  .dropzone {
+    @apply flex min-h-36 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-ink/20 bg-paper/50 px-4 py-5 text-center transition hover:border-coral/70 hover:bg-coral/[0.03] dark:border-white/20 dark:bg-[#101b2c]/60 dark:hover:bg-coral/[0.04];
+  }
+
+  .upload-icon {
+    @apply grid h-9 w-9 place-items-center rounded-xl bg-coral/10 text-coral;
+  }
+
+  .file-row {
+    @apply flex items-center gap-2 rounded-lg border border-ink/10 bg-white/70 px-3 py-2 dark:border-white/10 dark:bg-white/[0.03];
+  }
+
+  .remove-file {
+    @apply grid h-7 w-7 shrink-0 place-items-center rounded-md text-muted hover:bg-coral/10 hover:text-coral;
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-coral px-4 py-3.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(229,117,93,0.24)] transition hover:bg-[#d56850] disabled:cursor-wait disabled:opacity-70;
+  }
+
+  .simulate-button {
+    @apply inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#263a57] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-coral dark:text-white;
+  }
+
+  .candidate-card {
+    @apply flex w-full items-center gap-3 rounded-xl border border-ink/10 bg-white/60 p-3 transition hover:border-ink/25 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-white/25;
+  }
+
+  .candidate-selected {
+    @apply border-coral/60 bg-coral/[0.035] ring-1 ring-coral/20 dark:bg-coral/[0.06];
+  }
+
+  .term-chip {
+    @apply inline-flex items-center gap-1.5 rounded-md bg-white px-2 py-1 text-xs font-medium dark:bg-[#26364d];
+  }
+
+  .skill-chip {
+    @apply rounded-md px-2 py-1 text-[11px] font-medium;
+  }
+
+  .skill-matched {
+    @apply bg-emerald-500/10 text-emerald-800 dark:text-emerald-300;
+  }
+
+  .skill-missing {
+    @apply bg-ink/5 text-muted dark:bg-white/5 dark:text-slate-300;
+  }
+
+  .error-box {
+    @apply flex items-start gap-2 rounded-lg border border-rose-300/70 bg-rose-50 px-3 py-2.5 text-sm text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200;
+  }
+
+  .spinner {
+    @apply h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white;
+  }
+}

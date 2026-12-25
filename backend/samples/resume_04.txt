@@ -1,0 +1,8 @@
+SUMMARY
+Junior data scientist interested in applied experimentation.
+
+SKILLS
+Python, machine learning, statistics, scikit-learn, experiment design, pandas, cloud computing.
+
+EXPERIENCE
+Compared baseline classification models and documented their limits. Analyzed experiment results with confidence intervals and checked data for leakage. Shared findings with a small research team.

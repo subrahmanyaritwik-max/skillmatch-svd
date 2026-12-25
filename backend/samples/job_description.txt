@@ -1,0 +1,5 @@
+Data Analyst — Product Insights
+
+We are looking for a data analyst to turn product and customer data into clear, actionable decisions. The role uses Python and SQL to clean, join, and analyze datasets; applies statistics and experiment design to measure outcomes; builds dashboards and visualizations; and communicates findings to product and engineering partners.
+
+Useful experience includes data quality, ETL workflows, exploratory analysis, machine learning fundamentals, cloud data tools, and presenting analytical recommendations. Strong written communication, collaboration, and problem solving are important.

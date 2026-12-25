@@ -1,0 +1,8 @@
+SUMMARY
+Research assistant experienced in quantitative social science.
+
+SKILLS
+statistics, R, survey design, data analysis, research methods, communication, Excel.
+
+EXPERIENCE
+Prepared survey datasets, summarized distributions, and interpreted regression output. Wrote research notes for mixed technical audiences and coordinated data collection with project partners.

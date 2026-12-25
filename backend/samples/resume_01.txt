@@ -1,0 +1,8 @@
+SUMMARY
+Early-career analyst focused on product and customer behavior.
+
+SKILLS
+Python, SQL, pandas, data analysis, statistics, data visualization, Excel, communication.
+
+EXPERIENCE
+Built repeatable Python notebooks to clean event data and answer weekly product questions. Used SQL joins and window functions to study activation and retention. Presented concise charts and findings to a cross-functional product group.

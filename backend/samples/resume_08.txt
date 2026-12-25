@@ -1,0 +1,8 @@
+SUMMARY
+Analytics student building a foundation in business data.
+
+SKILLS
+Python, SQL, statistics, data analysis, Excel, machine learning, data visualization.
+
+PROJECTS
+Analyzed public transit and retail datasets in Python. Used SQL to aggregate records, compared simple forecasting baselines, and built charts to explain seasonal patterns. Practiced presenting limitations alongside results.

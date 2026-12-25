@@ -1,0 +1,8 @@
+SUMMARY
+Business intelligence associate with experience supporting operations.
+
+SKILLS
+SQL, Excel, dashboards, data visualization, reporting, data quality, stakeholder communication.
+
+EXPERIENCE
+Maintained operational reports and reconciled monthly data extracts. Wrote SQL queries for recurring metrics and explained trends to non-technical partners. Helped document definitions for shared business measures.

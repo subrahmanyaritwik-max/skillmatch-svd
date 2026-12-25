@@ -1,0 +1,8 @@
+SUMMARY
+Data engineering graduate focused on dependable data pipelines.
+
+SKILLS
+Python, SQL, ETL, cloud computing, data modeling, data quality, Docker, problem solving.
+
+EXPERIENCE
+Designed batch transformations for structured data and added validation checks. Used SQL to investigate pipeline discrepancies and collaborated with analysts to clarify source fields.
